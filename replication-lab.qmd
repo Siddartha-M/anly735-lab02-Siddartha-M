@@ -21,7 +21,7 @@ bibliography: references.bib
 
 **Computational Environment:** Google Colab, Python 3.13.18, CPU
 
-**Primary Packages:** PyTorch 2.14.1+cpu, NumPy 2.4.6, pandas 2.2.3, Matplotlib
+**Primary Packages:** PyTorch 2.14.1+cpu, NumPy 2.4.6, pandas 2.2.3, Matplotlib 3.10.0 (version recovered from the original generated PNG metadata without rerunning the experiment)
 
 **Random Seed:** 42–51
 
@@ -132,7 +132,7 @@ The survey addresses a much broader range of learning environments and mechanism
 
 **What was the greatest reproducibility challenge you encountered?**
 
-The main methodological challenge was translating a survey-level claim into a controlled experiment without treating an immediate performance drop as plasticity loss. Synthetic data, paired seeds, identical adaptation batches, and a separate optimizer-reset condition make the comparison transparent. The saved notebook records successful execution for every seed. The Colab run produced 1,140 learning-trajectory records and 30 per-seed summaries; reported tables and figures are based on these saved outputs. The session file records 20.29 seconds through figure generation. The report uses saved outputs rather than rerunning training during rendering. AI assistance supported experimental implementation, analysis, and drafting.
+The main methodological challenge was translating a survey-level claim into a controlled experiment without treating an immediate performance drop as plasticity loss. Synthetic data, paired seeds, identical adaptation batches, and a separate optimizer-reset condition make the comparison transparent. The saved notebook records successful execution for every seed. The Colab run produced 1,140 learning-trajectory records and 30 per-seed summaries; reported tables and figures are based on these saved outputs. The session file records 20.29 seconds through figure generation. The report uses saved outputs rather than rerunning training during rendering.
 
 # 8. Extend
 
@@ -147,9 +147,13 @@ I would extend the experiment to a sequence of independently generated target fu
 - [ ] **Not Reproduced** — The central result was not reproduced.
 - [ ] **Inconclusive** — The available evidence is insufficient to establish a clear replication outcome.
 
-The proxy experiment demonstrates forgetting and a temporary retention–adaptation tradeoff, but does not demonstrate persistent plasticity loss in the continued model relative to fresh initialization. The verdict applies to the broader stability–plasticity phenomenon investigated here, not to all findings synthesized by @klein2024plasticity.
+**Verdict: Partially Reproduced.** The proxy experiment demonstrates forgetting and a temporary retention–adaptation tradeoff, but does not demonstrate persistent plasticity loss in the continued model relative to fresh initialization. The verdict applies to the broader stability–plasticity phenomenon investigated here, not to all findings synthesized by @klein2024plasticity.
 
 # References
 
 ::: {#refs}
 :::
+
+# AI Use Disclosure
+
+Generative AI tools, including ChatGPT and Codex, were used to assist with experimental design, code development, results analysis, report drafting, and formatting. The experimental approach was developed through iterative discussions with AI. I executed the experiment, reviewed the methodology and results, and evaluated the final report against the assignment requirements. I take responsibility for the submitted work and its conclusions.
