@@ -1,71 +1,31 @@
-# Predictive AI Replication Laboratory
+# ANLY 735 Replication Laboratory #2 — Can the Model Keep Learning?
 
-The weekly Replication Laboratory develops your ability to critically evaluate Predictive AI research through computational investigation.
+This proxy replication tests adaptation to a change in a synthetic classification task. It compares continued training, fresh initialization, and continued training with Adam's state reset across paired seeds 42–51.
 
-The goal is **not simply to make code run**.
+[Course repository](https://github.com/Siddartha-M/anly735-lab02-Siddartha-M) · [Assigned survey](https://arxiv.org/abs/2411.04832v2)
 
-The goal is to determine whether a published result can be reproduced, understand why results may differ, and identify what the replication teaches us about the original research.
+## Render the report
 
-## Replication Types
+From the repository root, run this command with Quarto. The integration was rendered with Quarto 1.10.18.
 
-### Direct Replication
-Use the authors' original data and/or code to reproduce a reported result.
-
-### Partial Replication
-Reproduce part of the original analysis when only some research materials are available.
-
-### Proxy Replication
-Use a comparable public dataset and similar analytical approach when the original data or code are unavailable.
-
-Proxy replication does not imply that numerical results should match the original study.
-
-## Core Workflow
-
-**Claim → Replicate → Compare → Diagnose → Extend**
-
-## What Matters
-
-A strong replication laboratory demonstrates:
-
-1. a clearly identified research claim;
-2. an appropriate replication strategy;
-3. transparent data and methods;
-4. reproducible analysis;
-5. meaningful comparison with the original study;
-6. critical interpretation of differences; and
-7. a defensible research extension.
-
-## Repository Expectations
-
-Your repository should contain the materials necessary to understand and reproduce your analysis.
-
-A typical repository may include:
-
-```text
-README.md
-replication-lab.qmd
-references.bib
-data/
-code/
-figures/
+```sh
+quarto render replication-lab.qmd --to docx
 ```
-Do not upload restricted, confidential, licensed, or personally identifiable data.
 
-When data cannot be redistributed, document how an authorized researcher can obtain them.
+The command creates `replication-lab.docx` from the saved figures and bibliography. Rendering requires no Python environment or training run.
 
-## Submission Workflow
+## Reproduce the experiment
 
-1. Accept the weekly GitHub Classroom assignment.
-2. Clone the repository.
-3. Read the assigned anchor paper.
-4. Identify the target research claim.
-5. Complete the replication analysis.
-6. Complete replication-lab.qmd.
-7. Render the report to Word.
-8. Verify that your analysis is reproducible.
-9. Commit and push your source files.
-10. Submit the .docx report to Canvas.
+1. Open `ANLY735_Lab02_Plasticity_Loss.ipynb` in Google Colab and select a CPU runtime.
+2. Compare the runtime with `results/session_info.txt`. The saved run used Python 3.13.18, PyTorch 2.14.1+cpu, NumPy 2.4.6, and pandas 2.2.3. The notebook uses Matplotlib for plotting. Its version was not recorded.
+3. Run the notebook from top to bottom in a fresh session. It generates the synthetic data, runs all ten seeds, and writes outputs to `lab02_results/` in Colab.
+4. The last cell downloads `ANLY735_Lab02_Results.zip`. Extract it separately and compare regenerated metrics against the saved CSVs in `results/`. Record runtime or package differences when comparing runs.
 
-## Guiding Principle
+## Saved outputs
 
-Do not chase identical numbers. Investigate reproducibility.
+- `learning_curves.csv` contains checkpoints by seed, phase, and condition.
+- `per_seed_metrics.csv` contains one adaptation summary per seed and condition.
+- `summary_means.csv` and `summary_std.csv` aggregate the per-seed metrics by condition.
+- `paired_differences.csv` summarizes within-seed differences against Fresh.
+- `session_info.txt` records the environment, configuration, and runtime through figure generation.
+- Four PNGs show initial learning, new-task loss, new-task accuracy, and old-task retention.

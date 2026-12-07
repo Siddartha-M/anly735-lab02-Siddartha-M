@@ -1,0 +1,17 @@
+
+Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+PyTorch: 2.14.1+cpu
+NumPy: 2.4.6
+Pandas: 2.2.3
+Device: CPU
+Seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+Architecture: 20-64-64-2
+Optimizer: Adam
+Learning rate: 0.001
+Batch size: 128
+Training samples per task: 2048
+Test samples per task: 1024
+Initial updates: 1000
+Adaptation updates: 400
+Evaluation interval: 20
+Runtime seconds: 20.29

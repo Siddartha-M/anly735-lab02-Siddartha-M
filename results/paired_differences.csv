@@ -1,0 +1,9 @@
+metric,comparison,mean_difference,std_difference
+accuracy_at_100,Continued minus Fresh,-0.01025390625,0.015490482703554008
+accuracy_at_100,Reset minus Fresh,-0.09384765625,0.07650563729984608
+final_new_accuracy,Continued minus Fresh,9.765625e-05,0.005337946168514634
+final_new_accuracy,Reset minus Fresh,-0.0095703125,0.009135485705031796
+mean_trajectory_train_loss,Continued minus Fresh,0.10529859247617424,0.06411980059993577
+mean_trajectory_train_loss,Reset minus Fresh,0.34127901528961957,0.17089263263612456
+final_train_loss,Continued minus Fresh,0.005889510735869408,0.010514885873358353
+final_train_loss,Reset minus Fresh,0.04951169677078724,0.0196654498487986
